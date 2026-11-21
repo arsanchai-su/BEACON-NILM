@@ -1,36 +1,72 @@
-# BEACON: Cross-Building NILM under a Leakage-Free Benchmark
+# BEACON-NILM: cross-building NILM with a leakage-aware house-level benchmark
 
-Code and results for the article:
+Code, configuration and results for the paper
 
-> Sukkuea, A.; Tharu, N.K.; Akkajit, P. **BEACON: A Background-Swap, Event-Gated Network for Cross-Building Non-Intrusive Load Monitoring under a Leakage-Free Benchmark.** *Machine Learning and Knowledge Extraction* (submitted, 2026).
+> A. Sukkuea, N. K. Tharu and P. Akkajit, "BEACON: A Background-Swap, Event-Gated Network for Cross-Building
+> Non-Intrusive Load Monitoring, Evaluated with a Leakage-Aware House-Level Benchmark", *Machine Learning and
+> Knowledge Extraction* (MDPI), under review.
 
-![Graphical abstract](figures/Graphical_Abstract.png)
+The repository contains the complete benchmark notebook (data loading, BEACON and the baselines seq2point,
+Transformer and HI-S2P, split protocols P0–P2, leakage variants L3–L6, ablations, paired statistics and
+knowledge-extraction diagnostics), the per-house and per-seed results of all 148 runs, training logs, and the
+scripts that reproduce Figures 1–8.
 
-## What is in this repository
+## Contents
 
-| Path | Content |
-|---|---|
-| `NILM_BEACON_Benchmark_REFIT.ipynb` | Single notebook: data loading, split protocols P0–P2, leakage variants L3–L6, baselines, seq2point, HI-S2P, BEACON, statistics and knowledge-extraction diagnostics |
-| `results/kettle_pilot/` | Raw per-run results (`results_kettle.csv`), summaries, statistics, house statistics and figures of the pilot reported in the article |
-| `figures/` | Figures 1–8 of the article and the graphical abstract |
+```
+NILM_BEACON_Benchmark_REFIT_v4.ipynb  Complete benchmark notebook (data loading, BEACON and baselines,
+                                      split protocols P0-P2, leakage variants L3-L6, ablations, statistics,
+                                      knowledge-extraction diagnostics, figures). Run with QUICK=False to
+                                      reproduce the paper (about 18 h on one NVIDIA L4 GPU).
+results/config.json                   Exact configuration of the reported run.
+results/results_kettle.csv            Per-house, per-seed, per-protocol/variant metrics (all 148 runs).
+results/table_main_kettle.csv         Table 3 / Table 7 (16 houses), mean and SD over seeds.
+results/table_main_designfree_kettle.csv  Same for the 12 houses not used in the pilot (design-free subset).
+results/stats_beacon_pairwise.csv     Paired Wilcoxon tests, Holm-corrected p, bootstrap CIs (Table 4).
+results/table_optimism_kettle.csv     Optimism on the error-ratio scale and dF1 (Tables 5-6, Figure 5).
+results/table_threshold_eval_kettle.csv  F1 at 1000/1500/2000 W and house-relative threshold (Figure 6).
+results/table_raw_kettle.csv          Results without post-processing.
+results/table_convergence_kettle.csv  Epochs, selected epoch, early stopping, thresholds, swap fraction.
+results/train_log_kettle.csv, history_kettle.csv  Training logs and per-epoch validation/test MAE.
+results/knowledge_kettle.csv, saliency_*.csv       Shift sensitivity, house probe, occlusion saliency.
+results/house_stats_kettle.csv, channel_map.csv, folds_kettle.csv  Data summary (Table 2), channels, folds.
+results/scoring_check_kettle.csv      Full-vs-strided scoring check.
+results/figures/                      Figures as produced by the notebook.
+figure_scripts/make_figs.py           Figures 4-8 from results/*.csv.
+figure_scripts/fig1_from_csv.py       Figure 1 from results/fig1_signals_data.csv.
+figure_scripts/fig1_extract_gapfree_colab.py  Colab script that selects the gap-free 48-h periods of houses 2-5 from
+                                      the REFIT files and writes results/fig1_signals_data.csv.
+results/fig1_signals_data.csv         Data of Figure 1 (8 s samples; aggregate and kettle power, W).
+figure_scripts/fig_workflow.py, fig_arch.py  Figures 2 and 3 (schematics; use diag.py and overflow.py; run them
+                                      from inside figure_scripts/).
+```
 
-## Running the benchmark
+## Reproducing the results
 
-1. Open the notebook in Google Colab and select a GPU runtime (T4 or better).
-2. Data: the notebook downloads the cleaned REFIT dataset (Murray et al., *Sci. Data* 2017, CC BY 4.0, <https://doi.org/10.15129/9ab14b0e-19ac-4279-938f-27f643078cec>). If the Strathclyde server blocks the download, download `CLEAN_REFIT_081116.7z` in a browser and place it in `MyDrive/refit/`. The Zenodo mirror (record 5063428, houses 1–5 and 11) is used as a fallback.
-3. `QUICK = True` reproduces the pilot in the article (kettle, houses 2, 3 and 5, one seed, five epochs, two LOHO test houses). `QUICK = False` runs the full configuration (five appliances, all REFIT houses, three seeds, 20 epochs, ablations).
-4. Results are written to `OUT_DIR` after every run, so an interrupted session resumes where it stopped.
+1. Download the REFIT Electrical Load Measurements (cleaned) dataset and place the CSV files in a folder
+   (in Colab: `MyDrive/refit`).
+2. Open `NILM_BEACON_Benchmark_REFIT_v4.ipynb` (Google Colab or Jupyter) and run all cells with `QUICK=False`
+   (about 18 h on one NVIDIA L4 GPU). `QUICK=True` runs a short smoke test.
+3. Regenerate the figures from the saved results:
 
-Re-running the notebook with `QUICK = True` and seed 0 reproduced every metric in `results/kettle_pilot/results_kettle.csv` exactly.
+```bash
+python figure_scripts/make_figs.py          # Figures 4-8
+python figure_scripts/fig1_from_csv.py      # Figure 1
+cd figure_scripts && python fig_workflow.py && python fig_arch.py   # Figures 2 and 3
+```
 
-## Requirements
+Requirements: Python 3.10+, PyTorch, NumPy, pandas, SciPy, scikit-learn, matplotlib.
 
-Python 3.10+, PyTorch 2.x with CUDA, NumPy, pandas, SciPy, scikit-learn, Matplotlib, requests (see `requirements.txt`). Part B (optional REFIT → UK-DALE test) additionally needs PyTables.
+## Data
 
-## Citation
-
-If you use this code, please cite the article (see `CITATION.cff`).
+REFIT Electrical Load Measurements (cleaned), University of Strathclyde,
+https://doi.org/10.15129/9ab14b0e-19ac-4279-938f-27f643078cec (CC BY 4.0). The dataset itself is not
+redistributed here. Trained model weights (about 400 MB) are available from the authors on request.
 
 ## License
 
-Code: MIT License (see `LICENSE`). The REFIT data are not redistributed here and remain under their original CC BY 4.0 licence.
+Code: MIT License (see `LICENSE`). Result files: CC BY 4.0.
+
+## Contact
+
+Pensiri Akkajit (corresponding author).

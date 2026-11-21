@@ -1,0 +1,52 @@
+{
+ "QUICK": false,
+ "SEEDS": [
+  0,
+  1,
+  2
+ ],
+ "N_FOLDS": 4,
+ "N_VAL_HOUSES": 2,
+ "BATCH": 1024,
+ "LR": 0.001,
+ "MAX_EPOCHS": 40,
+ "PATIENCE": 5,
+ "SAMPLES_PER_EPOCH": 250000,
+ "EVAL_MAX_PER_HOUSE": 1000000,
+ "APPLIANCE_PARAMS": {
+  "kettle": {
+   "on_threshold": 1500,
+   "alt_thresholds": [
+    1000,
+    2000
+   ],
+   "max_power": 3998,
+   "keywords": [
+    "kettle"
+   ]
+  },
+  "microwave": {
+   "on_threshold": 200,
+   "alt_thresholds": [
+    100,
+    300
+   ],
+   "max_power": 3969,
+   "keywords": [
+    "microwave"
+   ]
+  },
+  "washingmachine": {
+   "on_threshold": 20,
+   "alt_thresholds": [
+    10,
+    50
+   ],
+   "max_power": 3999,
+   "keywords": [
+    "washing machine"
+   ]
+  }
+ },
+ "WINDOW": 599
+}
