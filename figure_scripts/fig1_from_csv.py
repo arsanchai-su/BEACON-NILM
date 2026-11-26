@@ -1,10 +1,10 @@
-"""Figure 1 from fig1_signals_data.csv (gap-free 48-h periods exported by Fig1_gapfree_REFIT.ipynb)."""
+"""Figure 1 from results/fig1_signals_data.csv (gap-free 48-h periods written by fig1_extract_gapfree_colab.py)."""
 import sys, pandas as pd, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else 'results/fig1_signals_data.csv')
-plt.rcParams.update({'font.family': 'DejaVu Serif', 'font.size': 9, 'axes.linewidth': 0.8})
+plt.rcParams.update({'font.family': 'Liberation Serif', 'mathtext.fontset': 'stix', 'font.size': 9.5, 'axes.linewidth': 0.8})
 hs = sorted(d.house.unique())
 fig, axes = plt.subplots(len(hs), 1, figsize=(6.9, 6.0), sharex=True)
 for ax, h in zip(axes, hs):

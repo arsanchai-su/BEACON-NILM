@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article below."
-title: "BEACON: Cross-Building NILM under a Leakage-Free Benchmark"
+title: "BEACON-NILM: cross-building NILM with a leakage-aware house-level benchmark"
 authors:
   - family-names: Sukkuea
     given-names: Arsanchai
@@ -12,9 +12,10 @@ authors:
     given-names: Pensiri
     affiliation: Prince of Songkla University
 license: MIT
+repository-code: "https://github.com/arsanchai-su/BEACON-NILM"
 preferred-citation:
   type: article
-  title: "BEACON: A Background-Swap, Event-Gated Network for Cross-Building Non-Intrusive Load Monitoring under a Leakage-Free Benchmark"
+  title: "BEACON: A Background-Swap, Event-Gated Network for Cross-Building Non-Intrusive Load Monitoring, Evaluated with a Leakage-Aware House-Level Benchmark"
   authors:
     - family-names: Sukkuea
       given-names: Arsanchai

@@ -4,7 +4,10 @@ Code, configuration and results for the paper
 
 > A. Sukkuea, N. K. Tharu and P. Akkajit, "BEACON: A Background-Swap, Event-Gated Network for Cross-Building
 > Non-Intrusive Load Monitoring, Evaluated with a Leakage-Aware House-Level Benchmark", *Machine Learning and
-> Knowledge Extraction* (MDPI), under review.
+> Knowledge Extraction* (MDPI), under review, 2026.
+
+This repository holds the version that accompanies the revised manuscript (revision 1, November 2026),
+which replaces the pilot results of the original submission with the full run (16 houses, 3 seeds, 148 runs).
 
 The repository contains the complete benchmark notebook (data loading, BEACON and the baselines seq2point,
 Transformer and HI-S2P, split protocols P0–P2, leakage variants L3–L6, ablations, paired statistics and
@@ -14,7 +17,7 @@ scripts that reproduce Figures 1–8.
 ## Contents
 
 ```
-NILM_BEACON_Benchmark_REFIT_v4.ipynb  Complete benchmark notebook (data loading, BEACON and baselines,
+NILM_BEACON_Benchmark_REFIT.ipynb     Complete benchmark notebook (data loading, BEACON and baselines,
                                       split protocols P0-P2, leakage variants L3-L6, ablations, statistics,
                                       knowledge-extraction diagnostics, figures). Run with QUICK=False to
                                       reproduce the paper (about 18 h on one NVIDIA L4 GPU).
@@ -32,6 +35,7 @@ results/knowledge_kettle.csv, saliency_*.csv       Shift sensitivity, house prob
 results/house_stats_kettle.csv, channel_map.csv, folds_kettle.csv  Data summary (Table 2), channels, folds.
 results/scoring_check_kettle.csv      Full-vs-strided scoring check.
 results/figures/                      Figures as produced by the notebook.
+figures/                              Figures 1-8 of the revised article (600 dpi PNG).
 figure_scripts/make_figs.py           Figures 4-8 from results/*.csv.
 figure_scripts/fig1_from_csv.py       Figure 1 from results/fig1_signals_data.csv.
 figure_scripts/fig1_extract_gapfree_colab.py  Colab script that selects the gap-free 48-h periods of houses 2-5 from
@@ -45,7 +49,7 @@ figure_scripts/fig_workflow.py, fig_arch.py  Figures 2 and 3 (schematics; use di
 
 1. Download the REFIT Electrical Load Measurements (cleaned) dataset and place the CSV files in a folder
    (in Colab: `MyDrive/refit`).
-2. Open `NILM_BEACON_Benchmark_REFIT_v4.ipynb` (Google Colab or Jupyter) and run all cells with `QUICK=False`
+2. Open `NILM_BEACON_Benchmark_REFIT.ipynb` (Google Colab or Jupyter) and run all cells with `QUICK=False`
    (about 18 h on one NVIDIA L4 GPU). `QUICK=True` runs a short smoke test.
 3. Regenerate the figures from the saved results:
 
@@ -55,13 +59,14 @@ python figure_scripts/fig1_from_csv.py      # Figure 1
 cd figure_scripts && python fig_workflow.py && python fig_arch.py   # Figures 2 and 3
 ```
 
-Requirements: Python 3.10+, PyTorch, NumPy, pandas, SciPy, scikit-learn, matplotlib.
+Requirements: see `requirements.txt` (Python 3.10+).
 
 ## Data
 
 REFIT Electrical Load Measurements (cleaned), University of Strathclyde,
 https://doi.org/10.15129/9ab14b0e-19ac-4279-938f-27f643078cec (CC BY 4.0). The dataset itself is not
-redistributed here. Trained model weights (about 400 MB) are available from the authors on request.
+redistributed here. Trained model weights (about 400 MB, all models, protocols, folds and seeds) are archived on Zenodo together
+with a snapshot of this repository; the DOI is given in the Data Availability Statement of the article.
 
 ## License
 
